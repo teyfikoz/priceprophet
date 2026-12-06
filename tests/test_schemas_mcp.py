@@ -1,9 +1,8 @@
 """Tests for PriceProphet v1.3.0 — Pydantic schemas + MCP tools."""
 from __future__ import annotations
 
-import pandas as pd
 import numpy as np
-import pytest
+import pandas as pd
 
 
 def _dates(n=90):
@@ -32,7 +31,7 @@ class TestPydanticSchemas:
         assert "predicted_value" in d["points"][0]
 
     def test_model_comparison_schema(self):
-        from priceprophet import PriceProphet, Forecaster
+        from priceprophet import PriceProphet
         from priceprophet.schemas import ModelComparisonSchema
         pp = PriceProphet()
         df = pd.DataFrame({"date": pd.date_range("2025-01-01", periods=120), "price": _prices(120)})

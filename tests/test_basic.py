@@ -1,8 +1,8 @@
 """Tests for PriceProphet v1.0.0."""
 
-import pytest
-import pandas as pd
 import numpy as np
+import pandas as pd
+import pytest
 
 
 def _sample_data(n=90):
@@ -18,8 +18,12 @@ def test_version():
 
 
 def test_all_exports():
-    from priceprophet import PriceProphet, Forecaster, PriceElasticity, SeasonalityDetector
-    from priceprophet import ElasticityResult, SeasonalityResult
+    from priceprophet import (
+        Forecaster,
+        PriceElasticity,
+        PriceProphet,
+        SeasonalityDetector,
+    )
     assert all(cls is not None for cls in [PriceProphet, Forecaster, PriceElasticity, SeasonalityDetector])
 
 
@@ -84,7 +88,7 @@ def test_detect_anomalies():
     result = f.detect_anomalies(df, "date", "price")
     assert "is_anomaly" in result.columns
     assert "z_score" in result.columns
-    assert result.loc[45, "is_anomaly"] == True
+    assert result.loc[45, "is_anomaly"]
 
 
 def test_simulate_impact():
@@ -158,7 +162,7 @@ def test_priceprophet_seasonality():
 # ── PriceElasticity ────────────────────────────────────────────────────────────
 
 def test_elasticity_calculate():
-    from priceprophet import PriceElasticity, ElasticityResult
+    from priceprophet import ElasticityResult, PriceElasticity
     prices = pd.Series([10.0, 11.0, 12.0, 11.5, 13.0])
     demands = pd.Series([100, 90, 80, 88, 70])
     pe = PriceElasticity()
@@ -453,8 +457,9 @@ def test_ensemble_forecaster_import():
 
 
 def test_ensemble_fit_predict():
-    from priceprophet import EnsembleForecaster
     import pandas as pd
+
+    from priceprophet import EnsembleForecaster
 
     df = pd.DataFrame({
         "date": pd.date_range("2024-01-01", periods=100),
@@ -470,8 +475,9 @@ def test_ensemble_fit_predict():
 
 
 def test_priceprophet_forecast_ensemble():
-    from priceprophet import PriceProphet
     import pandas as pd
+
+    from priceprophet import PriceProphet
 
     df = pd.DataFrame({
         "date": pd.date_range("2024-01-01", periods=100),

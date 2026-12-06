@@ -1,8 +1,6 @@
 """FastMCP server for PriceProphet — exposes price intelligence tools to LLM agents."""
 from __future__ import annotations
 
-from typing import Optional
-
 import pandas as pd
 from mcp.server.fastmcp import FastMCP
 
