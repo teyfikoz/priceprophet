@@ -14,7 +14,7 @@ def _sample_data(n=90):
 def test_version():
     import priceprophet
 
-    assert priceprophet.__version__ == "1.2.0"
+    assert priceprophet.__version__ == "1.4.0"
 
 
 def test_all_exports():

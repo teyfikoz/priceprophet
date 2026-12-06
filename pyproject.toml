@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "priceprophet"
-version = "1.1.0"
-description = "Multi-model price forecasting, anomaly detection, price elasticity, and seasonality analysis"
+version = "1.4.0"
+description = "Multi-model price forecasting, anomaly detection, price elasticity, seasonality analysis, and MCP/LLM integration"
 readme = "README.md"
 authors = [
     { name = "Teyfik OZ", email = "teyfikoz@yahoo.com" }
@@ -35,6 +35,21 @@ dev = [
     "pytest>=7.0",
     "ruff>=0.1.0",
 ]
+mcp = [
+    "mcp>=1.0",
+    "pydantic>=2.0",
+]
+all = [
+    "mcp>=1.0",
+    "pydantic>=2.0",
+]
+
+hf = [
+    "huggingface_hub>=0.20",
+    "onnxruntime>=1.17",
+]
+[project.scripts]
+priceprophet-mcp = "priceprophet.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/teyfikoz/priceprophet"
